@@ -1,0 +1,1762 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Projeto Integrado (EJA) — Redação Funcional • Aula 9 (Premium)</title>
+
+<!-- =========================================================
+  ✅ FALANGE PREMIUM — AULA 9 (EJA)
+  Progressão após Aula 8 (textos formais):
+  - Aula 9: ESCRITA PARA TRABALHO E VIDA ADULTA
+    -> Currículo simples (dados + objetivo + experiência + habilidades)
+    -> Carta curta / apresentação (2 parágrafos + motivo + disponibilidade)
+    -> Mensagem profissional (WhatsApp/E-mail) com educação e clareza
+    -> Mini-entrevista (respostas curtas com sentido)
+
+  Recursos Premium:
+  - Entrada (Nome/Turma/Escola)
+  - Narrador (pt-BR)
+  - Modo Baixa Visão (sem cortes)
+  - Conferir / OK por atividade
+  - Barra de Progresso
+  - Certificado liberado ao concluir tudo
+  - Layout A4 paisagem (297mm x 280mm) — padrão Falange
+========================================================= -->
+
+<style>
+/* =========================================================
+   [INÍCIO] 0) VARIÁVEIS / TEMA (PADRÃO FALANGE)
+========================================================= */
+:root{
+  --paper:#f3f4df; --ink:#111;
+  --violet:#8e44ad; --violet2:#b36cff;
+  --blue:#3aa0e6;   --blue2:#64d2ff;
+  --green:#2ecc71;  --green2:#7CFFB2;
+  --orange:#f39c12; --orange2:#ffd08a;
+  --red:#d94b3a;    --red2:#ff8d7b;
+
+  --shadow: rgba(0,0,0,.16);
+  --focus: rgba(58,160,230,.28);
+
+  --fontBase: 13.2pt;
+  --fontBig:  17.2pt;
+
+  --cardPad: 12px;
+  --radius:  16px;
+}
+/* =========================================================
+   [FIM] 0) VARIÁVEIS
+========================================================= */
+*{ box-sizing:border-box; }
+
+/* =========================================================
+   [INÍCIO] 1) BODY
+========================================================= */
+body{
+  margin:0;
+  background:#e5e7eb;
+  font-family: Arial, Helvetica, sans-serif;
+  padding:10px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  overflow-x:auto;
+  overflow-y:auto;
+  font-size: var(--fontBase);
+  color: var(--ink);
+}
+.wrap{ display:none; flex-direction:column; gap:14px; padding-bottom:18px; }
+/* =========================================================
+   [FIM] 1) BODY
+========================================================= */
+
+/* =========================================================
+   [INÍCIO] 2) BAIXA VISÃO
+========================================================= */
+body.lowVision{ font-size: var(--fontBig); }
+body.lowVision .centerTitle{ font-size: 13.2pt; }
+body.lowVision .bannerTitle{ font-size: 19pt; }
+body.lowVision .bannerSub{ font-size: 13.5pt; }
+body.lowVision .cardTitle{ font-size: 14.4pt; }
+body.lowVision .hint{ font-size: 13.2pt; }
+body.lowVision .small{ font-size: 12.8pt; }
+body.lowVision textarea, body.lowVision input, body.lowVision select{
+  font-size: 15.8pt; padding: 12px 12px;
+}
+body.lowVision .ctrlBtn{ font-size: 13.2pt; padding: 10px 12px; }
+/* =========================================================
+   [FIM] 2) BAIXA VISÃO
+========================================================= */
+
+/* =========================================================
+   [INÍCIO] 3) PÁGINA A4 (paisagem)
+========================================================= */
+.page{
+  width:297mm;
+  height:580mm;
+  background: var(--paper);
+  position:relative;
+  overflow:hidden;
+  box-shadow: 0 10px 30px var(--shadow);
+  border-radius: 10px;
+}
+.content{
+  position:absolute;
+  left:18mm; right:18mm;
+  top:16mm; bottom:18mm;
+}
+.content::before{
+  content:"";
+  position:absolute; inset:-20px;
+  background:
+    radial-gradient(circle at 15% 15%, rgba(142,68,173,.12), transparent 45%),
+    radial-gradient(circle at 85% 20%, rgba(58,160,230,.12), transparent 45%),
+    radial-gradient(circle at 20% 85%, rgba(46,204,113,.10), transparent 42%),
+    radial-gradient(circle at 85% 80%, rgba(243,156,18,.10), transparent 50%);
+  pointer-events:none; z-index:0;
+}
+.content > *{ position:relative; z-index:1; }
+/* =========================================================
+   [FIM] 3) PÁGINA
+========================================================= */
+
+/* =========================================================
+   [INÍCIO] 4) CABEÇALHO + BARRAS
+========================================================= */
+.header{
+  display:grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items:center;
+  gap:10px;
+}
+.centerTitle{
+  font-weight:900;
+  letter-spacing:.7px;
+  text-transform:uppercase;
+  font-size:11pt;
+  text-align:center;
+  color: var(--violet);
+}
+.bncc{
+  font-weight:900;
+  font-size:10pt;
+  text-align:right;
+  color:#1b1b1b;
+}
+.bars{
+  margin-top:6px;
+  display:grid;
+  grid-template-columns:1fr 10px 1fr;
+  gap:10px;
+}
+.bar{ height:6px; border-radius:999px; background: linear-gradient(90deg, var(--violet), var(--blue)); }
+.bar.alt{ background: linear-gradient(90deg, var(--orange), var(--green)); }
+/* =========================================================
+   [FIM] 4) CABEÇALHO
+========================================================= */
+
+/* =========================================================
+   [INÍCIO] 5) TOP BAR
+========================================================= */
+.topBar{
+  width:min(297mm,96vw);
+  border-radius:var(--radius);
+  padding:10px;
+  background:#fff;
+  border:2px solid rgba(0,0,0,.12);
+  box-shadow:0 6px 18px rgba(0,0,0,.06);
+}
+.row{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+}
+.pill{
+  display:inline-flex;
+  gap:6px;
+  align-items:center;
+  padding:6px 10px;
+  border-radius:999px;
+  border:2px dashed rgba(0,0,0,.18);
+  background:#fafafa;
+  font-weight:900;
+  font-size:9.6pt;
+}
+.progressBar{
+  width:220px; height:12px;
+  border-radius:999px;
+  background:#eee;
+  border:1px solid rgba(0,0,0,.12);
+  overflow:hidden;
+}
+.progressFill{
+  height:100%;
+  width:0%;
+  background: linear-gradient(90deg, var(--green), var(--blue));
+}
+/* =========================================================
+   [FIM] 5) TOP BAR
+========================================================= */
+
+/* =========================================================
+   [INÍCIO] 6) BANNER
+========================================================= */
+.banner{
+  margin-top:10px;
+  border-radius:var(--radius);
+  padding:12px 14px;
+  border: 2px solid rgba(0,0,0,.12);
+  background: linear-gradient(90deg, rgba(58,160,230,.10), rgba(46,204,113,.10));
+}
+.bannerTitle{ font-weight:900; font-size:14.6pt; color:#2b0b3b; margin:0; }
+.bannerSub{ margin:6px 0 0 0; font-size:11.2pt; line-height:1.35; color:#111; }
+.badgeRow{ margin-top:8px; display:flex; gap:8px; flex-wrap:wrap; }
+.badge{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:6px 10px;
+  border-radius:999px;
+  background:#fff;
+  border: 2px dashed rgba(0,0,0,.2);
+  font-weight:900;
+  font-size:9.8pt;
+}
+/* =========================================================
+   [FIM] 6) BANNER
+========================================================= */
+
+.cols{ margin-top:10px; display:grid; grid-template-columns: 1fr 1fr; gap:10px; }
+
+/* =========================================================
+   [INÍCIO] 7) CARDS
+========================================================= */
+.card{
+  background:#fff;
+  border-radius:var(--radius);
+  padding:var(--cardPad);
+  border: 2px solid rgba(0,0,0,.12);
+  box-shadow: 0 6px 18px rgba(0,0,0,.06);
+  position:relative;
+  overflow:hidden;
+}
+.card::before{ content:""; position:absolute; inset:0; opacity:.10; pointer-events:none; }
+.card.blue::before{ background: linear-gradient(120deg, var(--blue), var(--blue2)); }
+.card.green::before{ background: linear-gradient(120deg, var(--green), var(--green2)); }
+.card.orange::before{ background: linear-gradient(120deg, var(--orange), var(--orange2)); }
+.card.violet::before{ background: linear-gradient(120deg, var(--violet), var(--violet2)); }
+.card.red::before{ background: linear-gradient(120deg, var(--red), var(--red2)); }
+
+.cardTitle{ margin:0 0 6px 0; text-align:center; font-weight:900; font-size:12.2pt; color:#2b0b3b; }
+.hint{ margin:0 0 8px 0; text-align:center; font-size:10.8pt; line-height:1.35; color:#111; }
+.small{ font-size:10.2pt; color:#111; line-height:1.35; }
+
+.quote{
+  font-weight:900;
+  text-align:left;
+  font-size:11.2pt;
+  padding:10px 12px;
+  border-radius:14px;
+  border:2px dashed rgba(0,0,0,.18);
+  background:#fafafa;
+  line-height:1.35;
+}
+.kpi{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+}
+.kpi .box{
+  border:2px dashed rgba(0,0,0,.18);
+  border-radius:14px;
+  background:#fafafa;
+  padding:10px;
+}
+/* =========================================================
+   [FIM] 7) CARDS
+========================================================= */
+
+/* =========================================================
+   [INÍCIO] 8) CAMPOS
+========================================================= */
+textarea, input[type="text"], select{
+  width:100%;
+  border:2px solid rgba(0,0,0,.40);
+  border-radius:12px;
+  padding:10px 12px;
+  font-size:11.6pt;
+  outline:none;
+  background:#fff;
+}
+textarea{ min-height:110px; resize:vertical; }
+textarea:focus, input:focus, select:focus{
+  box-shadow: 0 0 0 4px var(--focus);
+  border-color: rgba(58,160,230,.75);
+}
+/* =========================================================
+   [FIM] 8) CAMPOS
+========================================================= */
+
+/* =========================================================
+   [INÍCIO] 9) BOTÕES / FEEDBACK
+========================================================= */
+.controls{ margin-top:8px; display:flex; gap:8px; justify-content:center; flex-wrap:wrap; }
+.ctrlBtn{
+  border:2px solid rgba(0,0,0,.70);
+  background:#fff;
+  border-radius:12px;
+  padding:8px 10px;
+  cursor:pointer;
+  font-weight:900;
+  font-size:10.2pt;
+}
+.ctrlBtn:hover{ transform: translateY(-1px); }
+.ctrlBtn:disabled{ opacity:.5; cursor:not-allowed; transform:none; }
+
+.warn{
+  display:none;
+  background:#fff3e0;
+  border:2px solid rgba(243,156,18,.6);
+  border-radius:12px;
+  padding:8px 10px;
+  font-size:10.2pt;
+  line-height:1.35;
+  margin-top:8px;
+}
+.okBadge{
+  display:none;
+  padding:4px 10px;
+  border-radius:999px;
+  font-weight:900;
+  font-size:10.2pt;
+  background:#eafff1;
+  border:2px solid rgba(46,204,113,.6);
+}
+/* =========================================================
+   [FIM] 9) FEEDBACK
+========================================================= */
+
+/* =========================================================
+   [INÍCIO] 10) OVERLAYS
+========================================================= */
+.overlay{
+  position:fixed; inset:0;
+  background: rgba(0,0,0,.55);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:14px;
+  z-index:9999;
+}
+.modal{
+  width:min(900px, 96vw);
+  background:#fff;
+  border-radius:18px;
+  padding:14px;
+  box-shadow: 0 18px 50px rgba(0,0,0,.35);
+  border:2px solid rgba(0,0,0,.12);
+}
+.modal h2{ margin:0 0 8px 0; font-size:17.5pt; }
+.modal .sub{ margin:0 0 12px 0; font-size:11.4pt; line-height:1.35; color:#111; }
+.formGrid{ display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; }
+@media (max-width:900px){ .formGrid{ grid-template-columns:1fr; } }
+.modalActions{ margin-top:12px; display:flex; gap:10px; justify-content:flex-end; flex-wrap:wrap; }
+.bigBtn{
+  border:2px solid rgba(0,0,0,.7);
+  background:#fff;
+  border-radius:12px;
+  padding:10px 12px;
+  cursor:pointer;
+  font-weight:900;
+}
+.bigBtn.primary{ background: linear-gradient(90deg, rgba(58,160,230,.14), rgba(46,204,113,.14)); border-color: rgba(58,160,230,.55); }
+.bigBtn:disabled{ opacity:.5; cursor:not-allowed; }
+
+#certOverlay{ display:none; }
+#certCard{ width:min(980px, 96vw); background:#fff; border-radius:18px; padding:14px; box-shadow: 0 18px 50px rgba(0,0,0,.35); }
+#certInner{
+  border:3px solid rgba(58,160,230,.55);
+  border-radius:16px;
+  padding:16px;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(58,160,230,.18), transparent 40%),
+    radial-gradient(circle at 80% 80%, rgba(46,204,113,.14), transparent 45%),
+    linear-gradient(180deg, #f6fffb, #ffffff);
+}
+#certTitle{ text-align:center; font-weight:900; font-size:22pt; color:#0b3b2b; letter-spacing:.4px; }
+#certSub{ margin-top:6px; text-align:center; font-weight:900; font-size:11.6pt; color:#111; }
+#certName{ margin-top:12px; text-align:center; font-size:12.2pt; }
+#certMeta{ margin-top:10px; text-align:center; font-size:10.8pt; color:#111; line-height:1.45; }
+#certStamp{ margin-top:14px; display:flex; justify-content:space-between; gap:10px; align-items:flex-end; flex-wrap:wrap; }
+.sig{ width:320px; border-top:2px solid rgba(0,0,0,.55); padding-top:6px; font-size:10.2pt; text-align:center; }
+#certBtns{ margin-top:14px; display:flex; justify-content:flex-end; gap:10px; flex-wrap:wrap; }
+.certBtn{ border:2px solid rgba(0,0,0,.7); background:#fff; border-radius:12px; padding:10px 12px; cursor:pointer; font-weight:900; }
+/* =========================================================
+   [FIM] 10) OVERLAYS
+========================================================= */
+
+/* =========================================================
+   [INÍCIO] 11) BOLHAS DE MENSAGEM (WhatsApp / Email)
+========================================================= */
+.chat{
+  border:2px dashed rgba(0,0,0,.18);
+  border-radius:14px;
+  background:#fafafa;
+  padding:10px;
+}
+.bubble{
+  max-width:92%;
+  border-radius:14px;
+  padding:10px 12px;
+  font-weight:900;
+  line-height:1.35;
+  border:1px solid rgba(0,0,0,.10);
+  background:#fff;
+  margin-bottom:8px;
+}
+.bubble.me{ margin-left:auto; background: rgba(46,204,113,.12); }
+.bubble.sys{ background: rgba(58,160,230,.12); }
+.tag{
+  display:inline-block;
+  font-size:9.6pt;
+  font-weight:900;
+  padding:4px 8px;
+  border-radius:999px;
+  border:2px dashed rgba(0,0,0,.18);
+  background:#fff;
+}
+/* =========================================================
+   [FIM] 11) CHAT
+========================================================= */
+
+/* =========================================================
+   MINIGAME COBRINHA — MODELO FALANGE ULTRA (RESPONSIVO)
+   Adaptado para Aula 9: Currículo, carta, mensagem e entrevista
+========================================================= */
+/* MINIGAME COBRINHA */
+#snakeCanvas{
+  display:block;
+  width:100%;
+  max-width:520px;
+  aspect-ratio:1/1;
+  height:auto;
+  margin:10px auto;
+  border:3px solid rgba(0,0,0,.72);
+  border-radius:18px;
+  background:
+    linear-gradient(180deg, #050b16 0%, #09172a 55%, #0d223b 100%);
+  box-shadow:
+    inset 0 0 26px rgba(255,255,255,.08),
+    inset 0 0 60px rgba(58,160,230,.08),
+    0 10px 24px rgba(0,0,0,.22);
+  touch-action:none;
+}
+.gameHud{
+  display:grid;
+  grid-template-columns:repeat(4, minmax(0,1fr));
+  gap:8px;
+  margin-top:8px;
+}
+.gameStat{
+  background:#fff;
+  border:2px dashed rgba(0,0,0,.16);
+  border-radius:14px;
+  padding:8px 6px;
+  text-align:center;
+  font-weight:900;
+  font-size:9.3pt;
+}
+#snakeStatus{
+  margin-top:8px;
+  text-align:center;
+  font-weight:900;
+  font-size:9.5pt;
+  color:#2b0b3b;
+}
+.snakeMiniLegend{
+  margin-top:8px;
+  display:flex;
+  justify-content:center;
+  gap:8px;
+  flex-wrap:wrap;
+}
+.snakeTag{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:6px 10px;
+  border-radius:999px;
+  border:2px dashed rgba(0,0,0,.18);
+  background:#fff;
+  font-weight:900;
+  font-size:9pt;
+}
+.snakeTag.good{ box-shadow:0 0 0 3px rgba(46,204,113,.12) inset; }
+.snakeTag.bad{ box-shadow:0 0 0 3px rgba(231,76,60,.12) inset; }
+.gameMobilePad{
+  margin-top:10px;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:8px;
+  align-items:center;
+}
+.gamePadCol{ display:flex; justify-content:center; }
+.gamePadStack{ display:grid; gap:8px; width:100%; }
+.gameTouchBtn{
+  min-width:74px;
+  min-height:56px;
+  border:2px solid rgba(0,0,0,.55);
+  border-radius:18px;
+  background:linear-gradient(180deg,#ffffff,#eef4ff);
+  box-shadow:0 4px 10px rgba(0,0,0,.10);
+  font-weight:900;
+  font-size:11pt;
+  cursor:pointer;
+  user-select:none;
+  -webkit-user-select:none;
+  touch-action:manipulation;
+}
+.gameTouchBtn.primary{
+  background:linear-gradient(180deg,#fff8e9,#ffe1a8);
+}
+.gameLegend{
+  margin-top:8px;
+  text-align:center;
+  font-size:9pt;
+  color:#333;
+}
+@media (max-width:720px){
+  .gameHud{ grid-template-columns:1fr 1fr; }
+  .gameTouchBtn{ min-width:0; width:100%; min-height:58px; font-size:12pt; }
+}
+
+
+/* =========================================================
+   ANTI-CORTE UNIVERSAL — iPhone, Android, Tablet e Desktop
+========================================================= */
+html, body{ max-width:100%; overflow-x:auto; overflow-y:auto; }
+img, video, iframe, canvas{ max-width:100%; height:auto; }
+@media (max-width:1024px){
+  body{ padding:10px; }
+  .topBar{ width:min(297mm,98vw); max-width:98vw; }
+  .page{ width:min(297mm,98vw); max-width:98vw; height:auto; min-height:unset; overflow:visible; }
+  .content{ position:relative !important; left:auto !important; right:auto !important; top:auto !important; bottom:auto !important; padding:14px; }
+  .cols{ grid-template-columns:1fr !important; }
+}
+body.lowVision .page{ width:min(297mm,98vw); max-width:98vw; height:auto; overflow:visible; }
+body.lowVision .content{ position:relative !important; left:auto !important; right:auto !important; top:auto !important; bottom:auto !important; padding:16px; }
+body.lowVision .cols{ grid-template-columns:1fr !important; }
+body.lowVision button{ font-size:1.1em; padding:12px 16px; }
+/* =========================================================
+   ♿ MODO BAIXA VISÃO + ANTI-CORTE UNIVERSAL
+   Funciona em: iPhone, Android, Tablet, Desktop
+========================================================= */
+
+/* Nunca esconder overflow */
+html, body{
+  max-width:100%;
+  overflow-x:auto;
+  overflow-y:auto;
+}
+
+/* Imagens nunca estouram */
+img, video, iframe, canvas{
+  max-width:100%;
+  height:auto;
+}
+
+/* ---------- RESPONSIVO AUTOMÁTICO (CELULAR) ---------- */
+@media (max-width: 1024px){
+
+  body{
+    padding:10px;
+  }
+
+  .page{
+    width:min(297mm, 98vw);
+    max-width:98vw;
+    height:auto;            /* nunca corta embaixo */
+    min-height:unset;
+    overflow:visible;       /* nunca corta lateral */
+  }
+
+  .content{
+    position:relative !important;
+    left:auto !important;
+    right:auto !important;
+    top:auto !important;
+    bottom:auto !important;
+    padding:14px;
+  }
+
+  /* Se tiver grid 2 colunas */
+  .cols{
+    grid-template-columns:1fr !important;
+  }
+}
+
+/* ---------- BAIXA VISÃO ---------- */
+body.lowVision{
+  font-size:140%;
+  overflow-x:auto;
+  overflow-y:auto;
+}
+
+body.lowVision .page{
+  width:min(297mm, 98vw);
+  max-width:98vw;
+  height:auto;
+  overflow:visible;
+}
+
+body.lowVision .content{
+  position:relative !important;
+  left:auto !important;
+  right:auto !important;
+  top:auto !important;
+  bottom:auto !important;
+  padding:16px;
+}
+
+body.lowVision .cols{
+  grid-template-columns:1fr !important;
+}
+
+/* Botões maiores */
+body.lowVision button{
+  font-size:1.1em;
+  padding:12px 16px;
+}
+
+/* Inputs maiores */
+body.lowVision input,
+body.lowVision textarea{
+  font-size:1.1em;
+  padding:10px;
+}
+</style>
+</head>
+
+<body>
+<div style="
+  position:fixed;
+  bottom:15px;
+  right:15px;
+  z-index:999999;
+">
+  <button onclick="toggleLowVision()"
+    style="
+      padding:12px 16px;
+      border-radius:14px;
+      border:none;
+      font-weight:bold;
+      background:#111;
+      color:white;
+      cursor:pointer;">
+    👁️ Baixa Visão
+  </button>
+</div>
+<!-- =========================================================
+     [INÍCIO] A) OVERLAY ENTRADA
+========================================================= -->
+<div class="overlay" id="startOverlay">
+  <div class="modal">
+    <h2>💼 Aula 9 Premium (EJA) — Currículo + Mensagem Profissional</h2>
+    <p class="sub">
+      Hoje é aula de vida real: você vai criar um <b>currículo simples</b>, escrever uma <b>apresentação</b> e mandar uma
+      <b>mensagem profissional</b> (WhatsApp/E-mail). No final, libera certificado.
+    </p>
+
+    <div class="formGrid">
+      <div>
+        <div class="small"><b>Nome</b></div>
+        <input id="inName" type="text" placeholder="Ex.: José Silva" />
+      </div>
+      <div>
+        <div class="small"><b>Turma</b></div>
+        <input id="inClass" type="text" placeholder="Ex.: EJA 4ª Etapa" />
+      </div>
+      <div>
+        <div class="small"><b>Escola</b></div>
+        <input id="inSchool" type="text" placeholder="Ex.: Escola Estadual ___" />
+      </div>
+    </div>
+
+    <div class="modalActions">
+      <button class="bigBtn" onclick="demoFill()">Preencher exemplo</button>
+      <button class="bigBtn primary" id="btnEnter" onclick="enterLesson()" disabled>Entrar na aula</button>
+    </div>
+  </div>
+</div>
+<!-- =========================================================
+     [FIM] A) OVERLAY ENTRADA
+========================================================= -->
+
+<!-- =========================================================
+     [INÍCIO] B) WRAP
+========================================================= -->
+<div class="wrap" id="wrap">
+
+  <!-- ===================== TOP BAR ===================== -->
+  <div class="topBar">
+    <div class="row">
+      <div class="row" style="justify-content:flex-start;">
+        <span class="pill">👤 <span id="uiName">—</span></span>
+        <span class="pill">🏫 <span id="uiClass">—</span></span>
+        <span class="pill">📍 <span id="uiSchool">—</span></span>
+      </div>
+
+      <div class="row" style="justify-content:flex-end;">
+        <span class="pill">📈 Progresso: <b><span id="uiProg">0%</span></b></span>
+        <div class="progressBar"><div class="progressFill" id="progFill"></div></div>
+
+        <button class="ctrlBtn" onclick="speakPT(narrations.global)">🔊 Narrador</button>
+        <button class="ctrlBtn" onclick="toggleLowVision()">👁️ Baixa visão</button>
+        <button class="ctrlBtn" onclick="window.print()">🖨️ Imprimir / Salvar PDF</button>
+        <button class="ctrlBtn" id="btnCert" onclick="openCert()" disabled>🏅 Certificado</button>
+      </div>
+    </div>
+    <div class="small" style="margin-top:6px; text-align:center;">
+      Faça as atividades e clique em <b>✅ Conferir</b> para liberar o <b>OK</b>. Certificado só no final.
+    </div>
+  </div>
+
+  <!-- ===================== PÁGINA 1 ===================== -->
+  <section class="page" aria-label="Página 1">
+    <div class="content">
+
+      <div class="header">
+        <div></div>
+        <div class="centerTitle">PROJETO INTEGRADO (EJA) • REDAÇÃO FUNCIONAL • AULA 9 • PÁGINA 1</div>
+        <div class="bncc">BNCC: CG1, CG8</div>
+      </div>
+      <div class="bars"><div class="bar"></div><div></div><div class="bar alt"></div></div>
+
+      <div class="banner">
+        <h3 class="bannerTitle">💼 Currículo simples: curto e honesto</h3>
+        <p class="bannerSub">
+          Um currículo bom é fácil de ler. Ele tem: <b>dados</b>, <b>objetivo</b>, <b>experiências</b> e <b>habilidades</b>.
+          Sem mentira e sem texto gigante.
+        </p>
+        <div class="badgeRow">
+          <span class="badge">📌 Dados</span>
+          <span class="badge">🎯 Objetivo</span>
+          <span class="badge">🧰 Habilidades</span>
+          <span class="badge">🧾 Experiência</span>
+        </div>
+      </div>
+
+      <div class="cols">
+
+        <!-- A1 -->
+        <div class="card blue">
+          <h4 class="cardTitle">🟦 Atividade 1 — Identificar erro no currículo (lúdico)</h4>
+          <p class="hint">Leia o “currículo ruim” e marque o que está errado (mínimo 3).</p>
+
+          <div class="quote">
+            CURRÍCULO<br>
+            Nome: João<br>
+            Telefone: “sei lá”<br>
+            Objetivo: “qualquer coisa”<br>
+            Experiência: “trabalhei muito”<br>
+            Habilidades: “sou bom”<br>
+          </div>
+
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:8px;">
+            <label class="quote" style="font-weight:900;"><input id="e1" type="checkbox" style="transform:scale(1.2);margin-right:8px;"> Falta telefone válido</label>
+            <label class="quote" style="font-weight:900;"><input id="e2" type="checkbox" style="transform:scale(1.2);margin-right:8px;"> Objetivo está vago</label>
+            <label class="quote" style="font-weight:900;"><input id="e3" type="checkbox" style="transform:scale(1.2);margin-right:8px;"> Experiência sem detalhes</label>
+            <label class="quote" style="font-weight:900;"><input id="e4" type="checkbox" style="transform:scale(1.2);margin-right:8px;"> Habilidade sem exemplos</label>
+            <label class="quote" style="font-weight:900;"><input id="e5" type="checkbox" style="transform:scale(1.2);margin-right:8px;"> Está perfeito, não muda nada</label>
+          </div>
+
+          <div class="controls">
+            <button class="ctrlBtn" onclick="speakPT(narrations.a1)">🔊 Ouvir</button>
+            <button class="ctrlBtn" onclick="checkA1()">✅ Conferir</button>
+            <span class="okBadge" id="a1ok">OK — achou erros</span>
+          </div>
+          <div class="warn" id="a1msg">Marque pelo menos 3 erros corretos. (Não marque “está perfeito”.)</div>
+        </div>
+
+        <!-- A2 -->
+        <div class="card orange">
+          <h4 class="cardTitle">🟧 Atividade 2 — Montar seu currículo (modelo guiado)</h4>
+          <p class="hint">Preencha os campos. Regra premium: objetivo tem que ser claro (1 frase).</p>
+
+          <div class="kpi">
+            <div class="box">
+              <div class="small"><b>Nome completo*</b></div>
+              <input id="cv_nome" type="text" placeholder="Seu nome" />
+            </div>
+            <div class="box">
+              <div class="small"><b>Telefone*</b></div>
+              <input id="cv_tel" type="text" placeholder="(xx) 9xxxx-xxxx" />
+            </div>
+            <div class="box">
+              <div class="small"><b>Objetivo (1 frase)*</b></div>
+              <input id="cv_obj" type="text" placeholder="Ex.: Trabalhar como auxiliar / atendente / serviços gerais." />
+            </div>
+            <div class="box">
+              <div class="small"><b>Bairro/Cidade*</b></div>
+              <input id="cv_city" type="text" placeholder="Ex.: Centro, Belém-PA" />
+            </div>
+          </div>
+
+          <div class="small" style="margin-top:8px;"><b>Experiência (1 a 3 itens):</b></div>
+          <textarea id="cv_exp" placeholder="Ex.: 2023 — Vendedor(a), loja X — atendimento ao cliente e organização."></textarea>
+
+          <div class="small"><b>Habilidades (3 itens):</b></div>
+          <input id="cv_hab" type="text" placeholder="Ex.: pontualidade; organização; atendimento." />
+
+          <div class="controls">
+            <button class="ctrlBtn" onclick="speakPT(narrations.a2)">🔊 Ouvir</button>
+            <button class="ctrlBtn" onclick="checkA2()">✅ Conferir</button>
+            <span class="okBadge" id="a2ok">OK — currículo</span>
+          </div>
+          <div class="warn" id="a2msg">Preencha nome, telefone válido, cidade e objetivo com 1 frase clara. Liste 3 habilidades.</div>
+        </div>
+
+      </div>
+
+      <div class="cols" style="margin-top:10px;">
+        <!-- A3 -->
+        <div class="card green" style="grid-column:1/-1;">
+          <h4 class="cardTitle">🟩 Atividade 3 — Gerar a versão final do currículo (copiar/colar)</h4>
+          <p class="hint">Clique em “Montar” para gerar seu currículo pronto. Depois confira se está limpo.</p>
+
+          <div class="controls">
+            <button class="ctrlBtn" onclick="buildCV()">🧩 Montar currículo</button>
+            <button class="ctrlBtn" onclick="speakPT(narrations.a3)">🔊 Ouvir</button>
+            <button class="ctrlBtn" onclick="checkA3()">✅ Conferir</button>
+            <span class="okBadge" id="a3ok">OK — final</span>
+          </div>
+
+          <textarea id="cv_final" placeholder="Seu currículo final vai aparecer aqui..."></textarea>
+          <div class="warn" id="a3msg">Clique em “Montar currículo” e confira se tem: nome, telefone, cidade e objetivo.</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================== PÁGINA 2 ===================== -->
+  <section class="page" aria-label="Página 2">
+    <div class="content">
+
+      <div class="header">
+        <div></div>
+        <div class="centerTitle">PROJETO INTEGRADO (EJA) • REDAÇÃO FUNCIONAL • AULA 9 • PÁGINA 2</div>
+        <div class="bncc">BNCC: CG1, CG8</div>
+      </div>
+      <div class="bars"><div class="bar alt"></div><div></div><div class="bar"></div></div>
+
+      <div class="banner" style="background: linear-gradient(90deg, rgba(243,156,18,.12), rgba(142,68,173,.10));">
+        <h3 class="bannerTitle">📩 Mensagem profissional + carta curta</h3>
+        <p class="bannerSub">
+          Agora você vai escrever uma apresentação curta (2 parágrafos) e uma mensagem para pedir oportunidade com respeito.
+        </p>
+        <div class="badgeRow">
+          <span class="badge">✍️ Carta</span>
+          <span class="badge">💬 WhatsApp</span>
+          <span class="badge">📧 E-mail</span>
+          <span class="badge">✅ Revisão</span>
+        </div>
+      </div>
+
+      <div class="cols">
+
+        <!-- A4 -->
+        <div class="card violet">
+          <h4 class="cardTitle">🟪 Atividade 4 — Carta de apresentação (2 parágrafos)</h4>
+          <p class="hint">
+            Regras premium:<br>
+            1) Parágrafo 1: quem você é + objetivo.<br>
+            2) Parágrafo 2: 2 qualidades + disponibilidade + agradecimento.
+          </p>
+
+          <textarea id="a4txt" placeholder="Escreva aqui sua carta (2 parágrafos)."></textarea>
+
+          <div class="controls">
+            <button class="ctrlBtn" onclick="speakPT(narrations.a4)">🔊 Ouvir</button>
+            <button class="ctrlBtn" onclick="checkA4()">✅ Conferir</button>
+            <span class="okBadge" id="a4ok">OK — carta</span>
+          </div>
+          <div class="warn" id="a4msg">Precisa ter 2 parágrafos, objetivo e 2 qualidades. Finalize com agradecimento.</div>
+        </div>
+
+        <!-- A5 -->
+        <div class="card red">
+          <h4 class="cardTitle">🟥 Atividade 5 — Mensagem profissional (WhatsApp/E-mail)</h4>
+          <p class="hint">
+            Complete as partes e gere uma mensagem pronta. Regra: sem gíria, sem CAPS LOCK, com “bom dia/boa tarde”.
+          </p>
+
+          <div class="small"><b>Escolha o canal:</b></div>
+          <select id="m_can">
+            <option value="">Escolha...</option>
+            <option value="zap">WhatsApp</option>
+            <option value="email">E-mail</option>
+          </select>
+
+          <div class="small" style="margin-top:8px;"><b>Empresa / Lugar:</b></div>
+          <input id="m_emp" type="text" placeholder="Ex.: Supermercado X" />
+
+          <div class="small" style="margin-top:8px;"><b>Vaga / Área:</b></div>
+          <input id="m_vaga" type="text" placeholder="Ex.: auxiliar / atendente / repositor(a)" />
+
+          <div class="small" style="margin-top:8px;"><b>Frase de força (1 frase):</b></div>
+          <input id="m_forca" type="text" placeholder="Ex.: Sou pontual e aprendo rápido." />
+
+          <div class="controls">
+            <button class="ctrlBtn" onclick="buildMsg()">🧩 Gerar mensagem</button>
+            <button class="ctrlBtn" onclick="speakPT(narrations.a5)">🔊 Ouvir</button>
+            <button class="ctrlBtn" onclick="checkA5()">✅ Conferir</button>
+            <span class="okBadge" id="a5ok">OK — mensagem</span>
+          </div>
+
+          <div class="chat" style="margin-top:8px;">
+            <div class="bubble sys"><span class="tag">Modelo</span> Olá, bom dia! Meu nome é ___ e gostaria de me candidatar à vaga de ___. Posso enviar meu currículo? Obrigado(a).</div>
+            <div class="bubble me"><span class="tag">Sua mensagem</span><br><span id="msgOut">—</span></div>
+          </div>
+
+          <div class="warn" id="a5msg">Gere a mensagem e confira: saudação + nome + vaga + pedido + obrigado(a).</div>
+        </div>
+
+      </div>
+
+      <div class="cols" style="margin-top:10px;">
+        <!-- A6 -->
+        <div class="card blue">
+          <h4 class="cardTitle">🟦 Atividade 6 — Mini-entrevista (respostas curtas)</h4>
+          <p class="hint">Responda com 1 ou 2 frases (com ponto final).</p>
+
+          <div class="small"><b>1) Por que você quer essa vaga?</b></div>
+          <input id="q1" type="text" placeholder="1–2 frases" />
+
+          <div class="small" style="margin-top:8px;"><b>2) Qual é sua maior qualidade?</b></div>
+          <input id="q2" type="text" placeholder="1 frase" />
+
+          <div class="small" style="margin-top:8px;"><b>3) Qual horário você pode trabalhar?</b></div>
+          <input id="q3" type="text" placeholder="Ex.: manhã e tarde / noite" />
+
+          <div class="controls">
+            <button class="ctrlBtn" onclick="speakPT(narrations.a6)">🔊 Ouvir</button>
+            <button class="ctrlBtn" onclick="checkA6()">✅ Conferir</button>
+            <span class="okBadge" id="a6ok">OK — entrevista</span>
+          </div>
+          <div class="warn" id="a6msg">Responda tudo. Coloque pelo menos 2 pontos finais no total (.)</div>
+        </div>
+
+        <!-- A7 + CERT -->
+        <div class="card violet">
+          <h4 class="cardTitle">🐍 Atividade 7 — Minigame Cobrinha do Trabalho</h4>
+          <p class="hint">
+            Jogo igual ao modelo da cobrinha: coma apenas palavras <b>boas</b> da Aula 9.
+            Palavra ruim, parede ou corpo = reinicia. Meta: <b>50 pontos</b>.
+          </p>
+
+          <canvas id="snakeCanvas" width="420" height="420" aria-label="Minigame da cobrinha premium"></canvas>
+
+          <div class="snakeMiniLegend">
+            <span class="snakeTag good">🟢 Comer: Currículo, Objetivo, Vaga...</span>
+            <span class="snakeTag bad">🔴 Morte: Gíria, Mentira, Atraso...</span>
+          </div>
+
+          <div class="gameHud">
+            <div class="gameStat">⭐ Pontos<br><span id="snakeScore">0</span></div>
+            <div class="gameStat">🎯 Meta<br><span id="snakeTarget">50</span></div>
+            <div class="gameStat">🏁 Estado<br><span id="snakeLives">Vivo</span></div>
+            <div class="gameStat">🐍 Tamanho<br><span id="snakeSize">3</span></div>
+          </div>
+
+          <div id="snakeStatus">Pronto para jogar.</div>
+
+          <div class="gameMobilePad" aria-label="Controles da cobrinha para celular">
+            <div class="gamePadCol"></div>
+            <div class="gamePadCol">
+              <button class="gameTouchBtn" id="btnSnakeUp" type="button">⬆️</button>
+            </div>
+            <div class="gamePadCol"></div>
+
+            <div class="gamePadCol">
+              <button class="gameTouchBtn" id="btnSnakeLeft" type="button">⬅️</button>
+            </div>
+            <div class="gamePadCol gamePadStack">
+              <button class="gameTouchBtn primary" id="btnSnakeStart" type="button">▶️ JOGAR</button>
+              <button class="gameTouchBtn" id="btnSnakeDown" type="button">⬇️</button>
+            </div>
+            <div class="gamePadCol">
+              <button class="gameTouchBtn" id="btnSnakeRight" type="button">➡️</button>
+            </div>
+          </div>
+
+          <div class="gameLegend">Teclado, toque nos botões ou deslize no tabuleiro no celular. Palavra ruim = morte instantânea.</div>
+
+          <div class="controls">
+            <button class="ctrlBtn" onclick="speakPT(narrations.a7)">🔊 Ouvir</button>
+            <button class="ctrlBtn" onclick="startSnakeGame()">▶️ Jogar</button>
+            <button class="ctrlBtn" onclick="restartSnakeGame()">🔁 Reiniciar</button>
+            <button class="ctrlBtn" onclick="checkSnakeWin()">✅ Conferir</button>
+            <span class="okBadge" id="a7ok">OK — cobrinha</span>
+          </div>
+
+          <div class="warn" id="a7msg" style="display:block;">
+            Faça <b>50 pontos</b>. Palavra boa = <b>+5</b>. Palavra ruim = <b>morte instantânea</b>.
+          </div>
+
+          <div class="warn" id="certHint" style="display:block; margin-top:10px;">🔒 Ainda bloqueado: conclua todas as atividades.</div>
+
+          <div class="controls" style="margin-top:10px;">
+            <button class="ctrlBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">⬆️ Voltar ao início</button>
+            <button class="ctrlBtn" id="btnCert2" onclick="openCert()" disabled>🏅 Abrir certificado</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</div>
+<!-- =========================================================
+     [FIM] B) WRAP
+========================================================= -->
+
+<!-- =========================================================
+     [INÍCIO] C) CERTIFICADO
+========================================================= -->
+<div class="overlay" id="certOverlay">
+  <div id="certCard">
+    <div id="certInner">
+      <div id="certTitle">🏅 Certificado de Conclusão</div>
+      <div id="certSub">Projeto Integrado (EJA) — Redação Funcional • Aula 9: Currículo + Mensagem Profissional</div>
+
+      <div id="certName">Aluno(a): <span id="certStudent">—</span></div>
+
+      <div id="certMeta">
+        Turma: <b><span id="certClass">—</span></b> &nbsp;•&nbsp;
+        Escola: <b><span id="certSchool">—</span></b><br>
+        Concluiu todas as atividades interativas da Aula 9 (EJA).<br>
+        Data: <b><span id="certDate">—</span></b>
+      </div>
+
+      <div id="certStamp">
+        <div class="sig">Professor(a) / Responsável</div>
+        <div class="sig">Coordenação</div>
+      </div>
+
+      <div id="certBtns">
+        <button class="certBtn" onclick="window.print()">🖨️ Imprimir / Salvar PDF</button>
+        <button class="certBtn" onclick="closeCert()">Fechar</button>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- =========================================================
+     [FIM] C) CERTIFICADO
+========================================================= -->
+
+<script>
+/* =========================================================
+   [INÍCIO] 1) ESTADO / PROGRESSO
+========================================================= */
+const state = {
+  student:{ name:"", turma:"", escola:"" },
+  done:{ a1:false, a2:false, a3:false, a4:false, a5:false, a6:false, a7:false }
+};
+/* =========================================================
+   [FIM] 1) ESTADO
+========================================================= */
+
+/* =========================================================
+   [INÍCIO] 2) NARRAÇÕES
+========================================================= */
+const narrations = {
+  global: "Olá! Esta é a aula 9. Você vai identificar erros de currículo, montar o seu currículo, escrever uma carta curta, gerar uma mensagem profissional e responder uma mini entrevista. Conclua tudo para liberar o certificado.",
+  a1: "Atividade 1. Marque os erros do currículo ruim. Encontre pelo menos três.",
+  a2: "Atividade 2. Preencha os campos do currículo: nome, telefone, objetivo e cidade. Liste experiência e três habilidades.",
+  a3: "Atividade 3. Clique em montar currículo para gerar a versão final.",
+  a4: "Atividade 4. Escreva uma carta com dois parágrafos: apresentação e qualidades com disponibilidade.",
+  a5: "Atividade 5. Gere uma mensagem profissional para WhatsApp ou e-mail. Sem gíria e com educação.",
+  a6: "Atividade 6. Responda a mini entrevista com frases curtas e ponto final.",
+  a7: "Atividade 7. Jogue a cobrinha. Coma palavras boas do tema trabalho, currículo e mensagem profissional. Fuja das palavras ruins. Faça cinquenta pontos para concluir."
+};
+/* =========================================================
+   [FIM] 2) NARRAÇÕES
+========================================================= */
+
+/* =========================================================
+   [INÍCIO] 3) ENTRADA
+========================================================= */
+const inName   = document.getElementById("inName");
+const inClass  = document.getElementById("inClass");
+const inSchool = document.getElementById("inSchool");
+const btnEnter = document.getElementById("btnEnter");
+
+[inName,inClass,inSchool].forEach(el=>{
+  el.addEventListener("input", ()=>{
+    btnEnter.disabled = !(inName.value.trim() && inClass.value.trim() && inSchool.value.trim());
+  });
+});
+
+function demoFill(){
+  inName.value = "Aluno(a) Exemplo";
+  inClass.value = "EJA 4ª Etapa";
+  inSchool.value = "Escola Estadual Exemplo";
+  btnEnter.disabled = false;
+
+  // também preenche alguns campos do currículo para facilitar
+  setTimeout(()=>{
+    document.getElementById("cv_nome")?.setAttribute("value","Aluno(a) Exemplo");
+  }, 0);
+}
+
+function enterLesson(){
+  state.student.name   = inName.value.trim();
+  state.student.turma  = inClass.value.trim();
+  state.student.escola = inSchool.value.trim();
+
+  document.getElementById("uiName").textContent = state.student.name;
+  document.getElementById("uiClass").textContent = state.student.turma;
+  document.getElementById("uiSchool").textContent = state.student.escola;
+
+  document.getElementById("startOverlay").style.display = "none";
+  document.getElementById("wrap").style.display = "flex";
+
+  // Auto preencher nome no currículo
+  document.getElementById("cv_nome").value = state.student.name;
+
+  speakPT(narrations.global);
+}
+/* =========================================================
+   [FIM] 3) ENTRADA
+========================================================= */
+
+/* =========================================================
+   [INÍCIO] 4) NARRADOR
+========================================================= */
+function speakPT(text){
+  try{
+    if(!("speechSynthesis" in window)) return;
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = "pt-BR";
+    u.rate = 0.95;
+    u.pitch = 1.0;
+    window.speechSynthesis.speak(u);
+  }catch(e){ console.log(e); }
+}
+/* =========================================================
+   [FIM] 4) NARRADOR
+========================================================= */
+
+/* =========================================================
+   [INÍCIO] 5) BAIXA VISÃO
+========================================================= */
+function toggleLowVision(){
+  document.body.classList.toggle("lowVision");
+  speakPT(document.body.classList.contains("lowVision") ? "Modo baixa visão ativado." : "Modo baixa visão desativado.");
+}
+/* =========================================================
+   [FIM] 5) BAIXA VISÃO
+========================================================= */
+
+/* =========================================================
+   [INÍCIO] 6) PROGRESSO + CERTIFICADO
+========================================================= */
+function showOk(key, ok){
+  const okEl = document.getElementById(key+"ok");
+  const msgEl = document.getElementById(key+"msg");
+  if(okEl) okEl.style.display = ok ? "inline-block" : "none";
+  if(msgEl) msgEl.style.display = ok ? "none" : "block";
+  state.done[key] = ok;
+  refreshProgress();
+}
+
+function refreshProgress(){
+  const total = Object.keys(state.done).length;
+  const done  = Object.values(state.done).filter(Boolean).length;
+  const pct   = Math.round((done/total)*100);
+
+  document.getElementById("uiProg").textContent = pct + "%";
+  document.getElementById("progFill").style.width = pct + "%";
+
+  const unlocked = (done === total);
+  document.getElementById("btnCert").disabled  = !unlocked;
+  document.getElementById("btnCert2").disabled = !unlocked;
+
+  const hint = document.getElementById("certHint");
+  if(unlocked){
+    hint.innerHTML = "✅ Liberado! Clique em <b>🏅 Abrir certificado</b>.";
+    speakPT("Parabéns! Você concluiu a aula 9. O certificado está liberado.");
+  }else{
+    hint.innerHTML = "🔒 Ainda bloqueado: conclua todas as atividades.";
+  }
+}
+/* =========================================================
+   [FIM] 6) PROGRESSO
+========================================================= */
+
+/* =========================================================
+   [INÍCIO] 7) VALIDADORES
+========================================================= */
+function looksLikePhoneBR(s){
+  const digits = (s||"").replace(/\D/g,"");
+  return digits.length >= 10;
+}
+function countLines(text){
+  return (text||"").split("\n").map(s=>s.trim()).filter(Boolean).length;
+}
+function countPunct(text){
+  return ((text||"").match(/[.!?]/g) || []).length;
+}
+/* =========================================================
+   [FIM] 7) VALIDADORES
+========================================================= */
+
+/* =========================================================
+   [INÍCIO] 8) CONFERIR — A1..A6
+========================================================= */
+function checkA1(){
+  const e1 = document.getElementById("e1").checked;
+  const e2 = document.getElementById("e2").checked;
+  const e3 = document.getElementById("e3").checked;
+  const e4 = document.getElementById("e4").checked;
+  const e5 = document.getElementById("e5").checked; // pegadinha
+
+  const correct = [e1,e2,e3,e4].filter(Boolean).length;
+  const ok = (correct >= 3) && (e5 === false);
+  showOk("a1", ok);
+}
+
+function checkA2(){
+  const nome = document.getElementById("cv_nome").value.trim();
+  const tel  = document.getElementById("cv_tel").value.trim();
+  const obj  = document.getElementById("cv_obj").value.trim();
+  const city = document.getElementById("cv_city").value.trim();
+
+  const hab  = document.getElementById("cv_hab").value.trim();
+  const habCount = hab.split(/[;,]/).map(s=>s.trim()).filter(Boolean).length;
+
+  const ok = (nome.length >= 6) && looksLikePhoneBR(tel) && (obj.length >= 10) && (obj.split(/\s+/).length <= 16) && (city.length >= 4) && (habCount >= 3);
+  showOk("a2", ok);
+}
+
+function buildCV(){
+  const nome = document.getElementById("cv_nome").value.trim();
+  const tel  = document.getElementById("cv_tel").value.trim();
+  const obj  = document.getElementById("cv_obj").value.trim();
+  const city = document.getElementById("cv_city").value.trim();
+  const exp  = document.getElementById("cv_exp").value.trim();
+  const hab  = document.getElementById("cv_hab").value.trim();
+
+  const out =
+`CURRÍCULO (SIMPLES)
+
+NOME: ${nome || "__________________"}
+TELEFONE: ${tel || "__________________"}
+CIDADE/BAIRRO: ${city || "__________________"}
+
+OBJETIVO:
+- ${obj || "__________________________________________"}
+
+EXPERIÊNCIA:
+${exp ? "- " + exp.split("\n").map(l=>l.trim()).filter(Boolean).join("\n- ") : "- __________________________________________"}
+
+HABILIDADES:
+- ${hab ? hab : "__________________________________________"}`;
+  document.getElementById("cv_final").value = out;
+}
+
+function checkA3(){
+  const t = document.getElementById("cv_final").value.trim();
+  const ok = t.includes("CURRÍCULO") && t.includes("NOME:") && t.includes("TELEFONE:") && t.includes("OBJETIVO:");
+  showOk("a3", ok);
+}
+
+function checkA4(){
+  const t = document.getElementById("a4txt").value.trim();
+  const paras = t.split(/\n\s*\n/).map(s=>s.trim()).filter(Boolean);
+  const ok = (paras.length >= 2) && (t.toLowerCase().includes("objetivo") || t.toLowerCase().includes("vaga")) && (t.toLowerCase().includes("agrade") || t.toLowerCase().includes("obrig"));
+  showOk("a4", ok);
+}
+
+function buildMsg(){
+  const can = document.getElementById("m_can").value;
+  const emp = document.getElementById("m_emp").value.trim();
+  const vaga = document.getElementById("m_vaga").value.trim();
+  const forca = document.getElementById("m_forca").value.trim();
+
+  const nome = state.student.name || "Meu nome";
+  if(!can || !emp || !vaga || !forca){
+    document.getElementById("msgOut").textContent = "Preencha canal, empresa, vaga e frase de força.";
+    return;
+  }
+
+  let msg = "";
+  if(can === "zap"){
+    msg = `Olá, bom dia! Meu nome é ${nome}. Estou enviando mensagem para me candidatar à vaga de ${vaga} no(a) ${emp}. ${forca} Posso enviar meu currículo? Obrigado(a).`;
+  }else{
+    msg = `Assunto: Candidatura — ${vaga}
+
+Olá, bom dia.
+Meu nome é ${nome} e gostaria de me candidatar à vaga de ${vaga} no(a) ${emp}. ${forca}
+Em anexo/na mensagem, envio meu currículo. Agradeço a atenção.
+
+Atenciosamente,
+${nome}`;
+  }
+  document.getElementById("msgOut").textContent = msg;
+}
+
+function checkA5(){
+  const out = document.getElementById("msgOut").textContent.trim();
+  const low = out.toLowerCase();
+  const ok = low.includes("bom dia") && low.includes("meu nome") && (low.includes("vaga") || low.includes("candid")) && (low.includes("currículo") || low.includes("curriculo")) && (low.includes("obrig") || low.includes("atenciosamente"));
+  showOk("a5", ok);
+}
+
+function checkA6(){
+  const q1 = document.getElementById("q1").value.trim();
+  const q2 = document.getElementById("q2").value.trim();
+  const q3 = document.getElementById("q3").value.trim();
+
+  const punct = countPunct(q1) + countPunct(q2) + countPunct(q3);
+  const ok = (q1.length >= 12) && (q2.length >= 8) && (q3.length >= 6) && (punct >= 2);
+  showOk("a6", ok);
+}
+/* =========================================================
+   [FIM] 8) CONFERIR
+========================================================= */
+
+/* =========================================================
+   A7 — MINIGAME COBRINHA
+========================================================= */
+let snakeCanvas = null;
+let snakeCtx = null;
+let snakeLoopTimer = null;
+let snakeRunning = false;
+let snakeWon = false;
+let snakeDirection = "right";
+let snakeNextDirection = "right";
+let snakeBody = [];
+let snakeFood = null;
+let snakeScore = 0;
+let snakeAlive = false;
+let snakeTouchStart = null;
+const SNAKE_TARGET = 50;
+const SNAKE_GRID = 14;
+const SNAKE_CELL = 30;
+const SNAKE_SPEED = 145;
+let snakeFoodBornAt = 0;
+const SNAKE_WORD_LIFETIME = 5000; // 5 segundos
+const SNAKE_POSITIVE = ["Currículo","Objetivo","Vaga","Habilidade","Experiência","Telefone","Cidade","Carta","Mensagem","Entrevista","Pontualidade","Educação"];
+const SNAKE_NEGATIVE = ["Gíria","Mentira","Atraso","Bagunça","Caps Lock","Vago","Erro","Falta","Desleixo","Confusão","Sem dados","Sem respeito"];
+
+function ensureSnake(){
+  if(snakeCanvas) return;
+  snakeCanvas = document.getElementById("snakeCanvas");
+  if(!snakeCanvas) return;
+  snakeCtx = snakeCanvas.getContext("2d");
+  document.getElementById("snakeTarget").textContent = String(SNAKE_TARGET);
+  document.addEventListener("keydown", onSnakeKeyDown, {passive:false});
+  bindSnakeTouch();
+  bindSnakeSwipe();
+  updateSnakeHud();
+  drawSnakeStart();
+}
+
+function bindSnakeTouch(){
+  const bind = (id, dir)=>{
+    const el = document.getElementById(id);
+    if(!el || el.dataset.bound === "1") return;
+    const fn = (e)=>{
+      if(e) e.preventDefault();
+      if(id === 'btnSnakeStart'){ startSnakeGame(); return; }
+      if(dir) setSnakeDirection(dir);
+    };
+    ["click","pointerdown","touchstart"].forEach(evt=> el.addEventListener(evt, fn, {passive:false}));
+    el.dataset.bound = "1";
+  };
+  bind('btnSnakeUp','up');
+  bind('btnSnakeDown','down');
+  bind('btnSnakeLeft','left');
+  bind('btnSnakeRight','right');
+  bind('btnSnakeStart',null);
+}
+
+function bindSnakeSwipe(){
+  if(!snakeCanvas || snakeCanvas.dataset.swipeBound === "1") return;
+  snakeCanvas.addEventListener('touchstart', (e)=>{
+    if(!e.touches || !e.touches[0]) return;
+    const t = e.touches[0];
+    snakeTouchStart = { x:t.clientX, y:t.clientY };
+  }, {passive:true});
+  snakeCanvas.addEventListener('touchend', (e)=>{
+    if(!snakeTouchStart || !e.changedTouches || !e.changedTouches[0]) return;
+    const t = e.changedTouches[0];
+    const dx = t.clientX - snakeTouchStart.x;
+    const dy = t.clientY - snakeTouchStart.y;
+    const ax = Math.abs(dx);
+    const ay = Math.abs(dy);
+    if(Math.max(ax, ay) < 18) return;
+    if(ax > ay){
+      setSnakeDirection(dx > 0 ? 'right' : 'left');
+    }else{
+      setSnakeDirection(dy > 0 ? 'down' : 'up');
+    }
+    snakeTouchStart = null;
+  }, {passive:true});
+  snakeCanvas.dataset.swipeBound = "1";
+}
+
+function onSnakeKeyDown(e){
+  const map = { ArrowUp:'up', ArrowDown:'down', ArrowLeft:'left', ArrowRight:'right' };
+  const dir = map[e.key];
+  if(dir){
+    e.preventDefault();
+    setSnakeDirection(dir);
+  }
+}
+
+function setSnakeDirection(dir){
+  const opposite = { up:'down', down:'up', left:'right', right:'left' };
+  if(opposite[snakeDirection] === dir) return;
+  snakeNextDirection = dir;
+}
+
+function updateSnakeHud(){
+  const scoreEl = document.getElementById('snakeScore');
+  const livesEl = document.getElementById('snakeLives');
+  const sizeEl = document.getElementById('snakeSize');
+  if(scoreEl) scoreEl.textContent = String(snakeScore);
+  if(livesEl) livesEl.textContent = snakeAlive ? 'Vivo' : 'KO';
+  if(sizeEl) sizeEl.textContent = String(snakeBody.length || 3);
+}
+
+function setSnakeStatus(msg){
+  const el = document.getElementById('snakeStatus');
+  if(el) el.innerHTML = msg;
+}
+
+function randomSnakeWordPack(){
+  const positive = Math.random() > 0.34;
+  const source = positive ? SNAKE_POSITIVE : SNAKE_NEGATIVE;
+  return { text: source[Math.floor(Math.random()*source.length)], positive };
+}
+
+function resetSnakeState(){
+  snakeDirection = 'right';
+  snakeNextDirection = 'right';
+  snakeBody = [{x:3,y:7},{x:2,y:7},{x:1,y:7}];
+  snakeScore = 0;
+  snakeWon = false;
+  snakeAlive = true;
+  showOk('a7', false);
+  spawnSnakeFood();
+  updateSnakeHud();
+}
+
+function spawnSnakeFood(){
+  let placed = false;
+  let safety = 0;
+  while(!placed && safety < 500){
+    safety++;
+    const pack = randomSnakeWordPack();
+    const x = Math.floor(Math.random()*SNAKE_GRID);
+    const y = Math.floor(Math.random()*SNAKE_GRID);
+    const busy = snakeBody.some(p=>p.x===x && p.y===y);
+    if(!busy){
+      snakeFood = { x, y, text: pack.text, positive: pack.positive };
+      snakeFoodBornAt = Date.now(); // marca o momento em que a palavra apareceu
+      placed = true;
+    }
+  }
+}
+
+function startSnakeGame(){
+  ensureSnake();
+  if(!snakeCanvas || !snakeCtx) return;
+  restartSnakeGame();
+}
+
+function restartSnakeGame(){
+  ensureSnake();
+  if(snakeLoopTimer){ clearInterval(snakeLoopTimer); snakeLoopTimer = null; }
+  resetSnakeState();
+  snakeRunning = true;
+  setSnakeStatus('🎮 Cobrinha iniciada! Coma só as palavras boas da Aula 9.');
+  document.getElementById('a7msg').style.display = 'block';
+  document.getElementById('a7msg').innerHTML = 'Faça <b>50 pontos</b>. Palavra boa = <b>+5</b>. Palavra ruim = <b>morte instantânea</b>.';
+  drawSnake();
+  snakeLoopTimer = setInterval(stepSnake, SNAKE_SPEED);
+}
+
+function stepSnake(){
+  snakeDirection = snakeNextDirection;
+  // se a palavra ficar 5 segundos sem ser comida, troca automaticamente
+  if (snakeFood && (Date.now() - snakeFoodBornAt >= SNAKE_WORD_LIFETIME)) {
+    spawnSnakeFood();
+    setSnakeStatus('⌛ O tempo da palavra acabou. Nova palavra apareceu.');
+  }
+  const head = { ...snakeBody[0] };
+  if(snakeDirection === 'up') head.y -= 1;
+  if(snakeDirection === 'down') head.y += 1;
+  if(snakeDirection === 'left') head.x -= 1;
+  if(snakeDirection === 'right') head.x += 1;
+
+  const hitWall = head.x < 0 || head.x >= SNAKE_GRID || head.y < 0 || head.y >= SNAKE_GRID;
+  const hitSelf = snakeBody.some(seg=>seg.x===head.x && seg.y===head.y);
+  if(hitWall || hitSelf){
+    snakeDie(hitWall ? '💥 A cobrinha bateu na parede.' : '💥 A cobrinha bateu no próprio corpo.');
+    return;
+  }
+
+  snakeBody.unshift(head);
+  let ate = false;
+
+  if(snakeFood && head.x === snakeFood.x && head.y === snakeFood.y){
+    ate = true;
+    if(snakeFood.positive){
+      snakeScore += 5;
+      setSnakeStatus(`✅ Boa! "${snakeFood.text}" vale +5.`);
+      beep(820,0.05,'triangle',0.03);
+      if(snakeScore >= SNAKE_TARGET){
+        snakeWon = true;
+        snakeRunning = false;
+        snakeAlive = true;
+        if(snakeLoopTimer){ clearInterval(snakeLoopTimer); snakeLoopTimer = null; }
+        showOk('a7', true);
+        setSnakeStatus('🏆 Vitória! Você bateu 50 pontos na cobrinha.');
+        updateSnakeHud();
+        drawSnake();
+        return;
+      }
+      spawnSnakeFood();
+    }else{
+      snakeScore = Math.max(0, snakeScore - 5);
+      updateSnakeHud();
+      snakeDie(`☠️ "${snakeFood.text}" era palavra ruim. A cobrinha morreu.`);
+      return;
+    }
+  }
+
+  if(!ate) snakeBody.pop();
+  updateSnakeHud();
+  drawSnake();
+}
+
+function snakeDie(message){
+  snakeRunning = false;
+  snakeAlive = false;
+  if(snakeLoopTimer){ clearInterval(snakeLoopTimer); snakeLoopTimer = null; }
+  beep(180,0.08,'sawtooth',0.03);
+  setSnakeStatus(message + ' Reiniciando...');
+  drawSnake(true);
+  setTimeout(()=> restartSnakeGame(), 1200);
+}
+
+function drawSnakeStart(){
+  if(!snakeCtx || !snakeCanvas) return;
+  snakeCtx.clearRect(0,0,snakeCanvas.width,snakeCanvas.height);
+  drawSnakeBoard();
+  snakeCtx.fillStyle = 'rgba(255,255,255,.05)';
+  for(let y=0;y<snakeCanvas.height;y+=10){
+    snakeCtx.fillRect(0,y,snakeCanvas.width,1);
+  }
+  snakeCtx.fillStyle = 'rgba(255,255,255,.96)';
+  snakeCtx.textAlign = 'center';
+  snakeCtx.font = 'bold 22px Arial';
+  snakeCtx.fillText('COBRINHA FINAL FALANGE', snakeCanvas.width/2, 92);
+  snakeCtx.font = 'bold 15px Arial';
+  snakeCtx.fillText('Coma palavras boas e fuja das ruins', snakeCanvas.width/2, 132);
+  snakeCtx.fillText('Meta: 50 pontos | Palavra ruim = morte', snakeCanvas.width/2, 160);
+  snakeCtx.fillText('Use botões, teclado ou deslize no celular', snakeCanvas.width/2, 188);
+  snakeCtx.textAlign = 'start';
+}
+
+function drawSnakeBoard(){
+  snakeCtx.clearRect(0,0,snakeCanvas.width,snakeCanvas.height);
+  snakeCtx.fillStyle = '#081522';
+  snakeCtx.fillRect(0,0,snakeCanvas.width,snakeCanvas.height);
+
+  const grad = snakeCtx.createRadialGradient(210,210,20,210,210,260);
+  grad.addColorStop(0,'rgba(58,160,230,.10)');
+  grad.addColorStop(1,'rgba(0,0,0,0)');
+  snakeCtx.fillStyle = grad;
+  snakeCtx.fillRect(0,0,snakeCanvas.width,snakeCanvas.height);
+
+  for(let y=0; y<SNAKE_GRID; y++){
+    for(let x=0; x<SNAKE_GRID; x++){
+      snakeCtx.fillStyle = (x+y)%2===0 ? 'rgba(255,255,255,.035)' : 'rgba(255,255,255,.06)';
+      snakeCtx.fillRect(x*SNAKE_CELL, y*SNAKE_CELL, SNAKE_CELL-1, SNAKE_CELL-1);
+    }
+  }
+
+  snakeCtx.strokeStyle = 'rgba(255,255,255,.10)';
+  snakeCtx.lineWidth = 2;
+  snakeCtx.strokeRect(2,2,snakeCanvas.width-4,snakeCanvas.height-4);
+}
+
+
+function roundedPath(ctx, x, y, w, h, r){
+  const rr = Math.min(r, w/2, h/2);
+  ctx.beginPath();
+  ctx.moveTo(x + rr, y);
+  ctx.lineTo(x + w - rr, y);
+  ctx.quadraticCurveTo(x + w, y, x + w, y + rr);
+  ctx.lineTo(x + w, y + h - rr);
+  ctx.quadraticCurveTo(x + w, y + h, x + w - rr, y + h);
+  ctx.lineTo(x + rr, y + h);
+  ctx.quadraticCurveTo(x, y + h, x, y + h - rr);
+  ctx.lineTo(x, y + rr);
+  ctx.quadraticCurveTo(x, y, x + rr, y);
+  ctx.closePath();
+}
+
+function drawRoundedCell(x,y,size,color,glow=0){
+  const px = x*SNAKE_CELL + 3;
+  const py = y*SNAKE_CELL + 3;
+  const s = SNAKE_CELL - 6;
+  if(glow){
+    snakeCtx.shadowColor = color;
+    snakeCtx.shadowBlur = glow;
+  }
+  snakeCtx.fillStyle = color;
+  roundedPath(snakeCtx, px, py, s, s, 8);
+  snakeCtx.fill();
+  snakeCtx.shadowBlur = 0;
+}
+
+function drawSnake(dead=false){
+  if(!snakeCtx || !snakeCanvas) return;
+  drawSnakeBoard();
+
+  if(snakeFood){
+    const cellX = snakeFood.x*SNAKE_CELL + 3;
+    const cellY = snakeFood.y*SNAKE_CELL + 3;
+    const cellS = SNAKE_CELL - 6;
+
+    snakeCtx.shadowColor = snakeFood.positive ? 'rgba(124,255,178,.95)' : 'rgba(255,139,127,.95)';
+    snakeCtx.shadowBlur = 16;
+    snakeCtx.fillStyle = snakeFood.positive ? 'rgba(124,255,178,.98)' : 'rgba(255,139,127,.98)';
+    roundedPath(snakeCtx, cellX, cellY, cellS, cellS, 8);
+    snakeCtx.fill();
+    snakeCtx.shadowBlur = 0;
+
+    snakeCtx.fillStyle = '#0b1420';
+    snakeCtx.font = 'bold 16px Arial';
+    snakeCtx.textAlign = 'center';
+    snakeCtx.fillText(snakeFood.positive ? '+' : '×', cellX + cellS/2, cellY + 19);
+    snakeCtx.textAlign = 'start';
+  }
+
+  snakeBody.forEach((seg, i)=>{
+    if(i===0){
+      drawRoundedCell(seg.x, seg.y, SNAKE_CELL, dead ? '#ff8b7f' : '#ffd08a', 10);
+      const px = seg.x*SNAKE_CELL + 3;
+      const py = seg.y*SNAKE_CELL + 3;
+      snakeCtx.fillStyle = '#111';
+      snakeCtx.beginPath(); snakeCtx.arc(px+9, py+10, 2.2, 0, Math.PI*2); snakeCtx.fill();
+      snakeCtx.beginPath(); snakeCtx.arc(px+17, py+10, 2.2, 0, Math.PI*2); snakeCtx.fill();
+    }else{
+      drawRoundedCell(seg.x, seg.y, SNAKE_CELL, dead ? '#f8b2aa' : '#64d2ff', 6);
+    }
+  });
+
+  snakeCtx.fillStyle = 'rgba(255,255,255,.95)';
+  snakeCtx.font = 'bold 13px Arial';
+  snakeCtx.fillText(`Pontos: ${snakeScore}`, 10, 18);
+  snakeCtx.fillText(`Meta: ${SNAKE_TARGET}`, 10, 36);
+  snakeCtx.fillText(`Tamanho: ${snakeBody.length}`, 10, 54);
+
+  if(snakeFood){
+    const label = snakeFood.positive ? `COMA: ${snakeFood.text}` : `FUJA: ${snakeFood.text}`;
+    snakeCtx.fillStyle = snakeFood.positive ? 'rgba(124,255,178,.98)' : 'rgba(255,139,127,.98)';
+    snakeCtx.font = 'bold 12px Arial';
+    snakeCtx.textAlign = 'center';
+    snakeCtx.fillText(label, snakeCanvas.width/2, snakeCanvas.height - 12);
+    snakeCtx.textAlign = 'start';
+  }
+
+  if(dead){
+    snakeCtx.fillStyle = 'rgba(0,0,0,.45)';
+    snakeCtx.fillRect(40, 170, snakeCanvas.width-80, 70);
+    snakeCtx.fillStyle = '#fff';
+    snakeCtx.textAlign = 'center';
+    snakeCtx.font = 'bold 24px Arial';
+    snakeCtx.fillText('GAME OVER', snakeCanvas.width/2, 198);
+    snakeCtx.font = 'bold 14px Arial';
+    snakeCtx.fillText('Reiniciando a cobrinha...', snakeCanvas.width/2, 223);
+    snakeCtx.textAlign = 'start';
+  }
+}
+
+function checkSnakeWin(){
+  const ok = snakeWon || snakeScore >= SNAKE_TARGET;
+  showOk('a7', ok);
+  if(ok){
+    setSnakeStatus('🏆 Vitória confirmada. Atividade concluída.');
+  }else{
+    document.getElementById('a7msg').style.display = 'block';
+    document.getElementById('a7msg').innerHTML = 'Você precisa alcançar <b>' + SNAKE_TARGET + '</b> pontos. Pontuação atual: <b>' + snakeScore + '</b>.';
+    setSnakeStatus('Continue jogando até bater 50 pontos.');
+  }
+}
+
+
+function beep(freq=440, duration=0.06, type='square', volume=0.03){
+  try{
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if(!Ctx) return;
+    if(!window.__falangeAudio) window.__falangeAudio = new Ctx();
+    const ctx = window.__falangeAudio;
+    if(ctx.state === 'suspended') ctx.resume();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = type;
+    osc.frequency.value = freq;
+    gain.gain.value = volume;
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start();
+    gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + duration);
+    osc.stop(ctx.currentTime + duration);
+  }catch(e){}
+}
+
+/* =========================================================
+   CHECKERS / OK
+========================================================= */
+
+setTimeout(()=>ensureSnake(), 0);
+
+/* =========================================================
+   [INÍCIO] 9) CERTIFICADO
+========================================================= */
+function openCert(){
+  document.getElementById("certStudent").textContent = state.student.name || "—";
+  document.getElementById("certClass").textContent   = state.student.turma || "—";
+  document.getElementById("certSchool").textContent  = state.student.escola || "—";
+
+  const d = new Date();
+  const dd = String(d.getDate()).padStart(2,"0");
+  const mm = String(d.getMonth()+1).padStart(2,"0");
+  const yyyy = d.getFullYear();
+  document.getElementById("certDate").textContent = `${dd}/${mm}/${yyyy}`;
+
+  document.getElementById("certOverlay").style.display = "flex";
+}
+function closeCert(){ document.getElementById("certOverlay").style.display = "none"; }
+/* =========================================================
+   [FIM] 9) CERTIFICADO
+========================================================= */
+function toggleLowVision(){
+  document.body.classList.toggle("lowVision");
+}
+</script>
+
+</body>
+</html>
